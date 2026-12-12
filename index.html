@@ -4,22 +4,22 @@
     --navy:#0F3D5C; --teal:#2A9D8F;
     --amber:#E8A33D; --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B;
     --bg:#EAEEEC; --surface:#ffffff; --surface-2:#f5f8f7;
-    --ink:#1b2b33; --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#C8902A; --gold-bg:#FBEFC9; --blue-bg:#E4ECF8;
+    --ink:#1b2b33; --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#C8902A; --gold-bg:#FBEFC9; --blue-bg:#E4ECF8; --red-bg:#FBE3E0;
     --shadow:0 8px 24px -14px rgba(15,61,92,.4);
     --serif:Georgia,"Times New Roman",serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme:dark){
     :root{ --bg:#0d1518; --surface:#15232a; --surface-2:#1a2b33; --ink:#e8eef0;
-      --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#d9a441; --gold-bg:rgba(217,164,65,.20); --blue-bg:rgba(111,159,216,.18);
+      --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#d9a441; --gold-bg:rgba(217,164,65,.20); --blue-bg:rgba(111,159,216,.18); --red-bg:rgba(240,152,141,.20);
       --teal:#38c0ae; --amber:#f0b457; --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d;
       --shadow:0 10px 30px -14px rgba(0,0,0,.6); }
   }
   :root[data-theme="light"]{ --bg:#EAEEEC; --surface:#fff; --surface-2:#f5f8f7; --ink:#1b2b33;
-    --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#C8902A; --gold-bg:#FBEFC9; --blue-bg:#E4ECF8; --teal:#2A9D8F;
+    --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#C8902A; --gold-bg:#FBEFC9; --blue-bg:#E4ECF8; --red-bg:#FBE3E0; --teal:#2A9D8F;
     --amber:#E8A33D; --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B; }
   :root[data-theme="dark"]{ --bg:#0d1518; --surface:#15232a; --surface-2:#1a2b33; --ink:#e8eef0;
-    --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#d9a441; --gold-bg:rgba(217,164,65,.20); --blue-bg:rgba(111,159,216,.18); --teal:#38c0ae;
+    --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#d9a441; --gold-bg:rgba(217,164,65,.20); --blue-bg:rgba(111,159,216,.18); --red-bg:rgba(240,152,141,.20); --teal:#38c0ae;
     --amber:#f0b457; --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d; }
 
   *{ box-sizing:border-box; }
@@ -52,9 +52,9 @@
   .bar-row .cat{ font-size:12.5px; color:var(--muted); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
   .track{ background:var(--track); border-radius:6px; height:20px; overflow:hidden; display:flex; }
   .fill{ height:100%; min-width:2px; }
-  .fill.ini{ background:var(--inicial); }
-  .fill.gan{ background:var(--teal); }
   .fill.solo{ background:var(--teal); border-radius:6px; }
+  .duo{ display:flex; flex-direction:column; gap:3px; justify-content:center; }
+  .track.mini{ height:9px; border-radius:5px; }
   .bar-row .num{ font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; min-width:92px; text-align:right; }
   .bar-row .num b{ color:var(--teal); }
   .abate-tag{ font-size:9px; font-weight:800; color:var(--red); letter-spacing:.03em; }
@@ -73,12 +73,14 @@
   table{ border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums; }
   th,td{ padding:8px 8px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
   th:first-child,td:first-child{ text-align:left; }
-  thead th{ background:var(--navy); color:#fff; font-size:10.5px; }
+  thead th{ background:var(--navy); color:#fff; font-size:10.5px; vertical-align:bottom; }
+  thead th small{ font-weight:600; opacity:.75; font-size:9px; }
   tbody tr:nth-child(even) td{ background:var(--surface-2); }
   .sit{ font-size:15px; text-align:center; }
   .pos{ color:var(--green); font-weight:800; }
   .zero{ color:var(--muted); font-weight:700; }
-  td.pini{ background:var(--gold-bg)!important; font-weight:700; }
+  td.pini{ color:var(--red); background:var(--red-bg)!important; font-weight:700; }
+  td.patual{ color:var(--blue); background:var(--blue-bg)!important; font-weight:700; }
   td.custo{ color:var(--blue); background:var(--blue-bg)!important; font-weight:700; }
 
   footer{ margin-top:18px; font-size:11.5px; color:var(--muted); text-align:center; line-height:1.6; }
@@ -95,11 +97,11 @@
 
   <section class="card">
     <h2>Peso inicial × Peso atual</h2>
-    <p class="sub">Cada barra começa no peso de entrada (cinza) e cresce com o ganho (verde). O total é o peso de hoje.</p>
+    <p class="sub">Para cada animal: a barra vermelha é o peso de entrada (20/10) e a azul é o peso atual (03/12).</p>
     <div class="bars" id="chartComp"></div>
     <div class="legend">
-      <span><i class="dot" style="background:var(--inicial)"></i>Peso inicial (20/10)</span>
-      <span><i class="dot" style="background:var(--teal)"></i>Ganho até 03/12</span>
+      <span><i class="dot" style="background:var(--red)"></i>Peso inicial — 20/10</span>
+      <span><i class="dot" style="background:var(--blue)"></i>Peso atual — 03/12</span>
     </div>
   </section>
 
@@ -126,8 +128,8 @@
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th>Nº</th><th>P. inicial</th><th>P. atual</th><th>Ganho</th>
-          <th>@ atual</th><th>Var @</th><th>Custo</th><th>Valor</th><th>Resultado</th><th>Sit.</th>
+          <th>Nº</th><th>P. inicial<br><small>20/10</small></th><th>P. atual<br><small>03/12</small></th><th>Ganho</th>
+          <th>@ atual</th><th>Var @</th><th>Custo<br><small>(Ração)</small></th><th>Valor</th><th>Resultado</th><th>Sit.</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
@@ -184,12 +186,15 @@
   // Comparativo peso inicial x atual (barra empilhada: inicial + ganho = atual)
   const maxP = Math.max(...rows.map(r=>r.atual));
   document.getElementById('chartComp').innerHTML = rows.map(r=>{
-    const wi = r.ini/maxP*100, wg = r.ganho/maxP*100;
+    const wi = r.ini/maxP*100, wa = r.atual/maxP*100;
     const tag = r.abate ? ` <span class="abate-tag">ABATE</span>` : '';
-    return `<div class="bar-row" title="Animal ${r.n}: ${r.ini} → ${r.atual} kg">
+    return `<div class="bar-row" title="Animal ${r.n}: 20/10 ${r.ini} kg → 03/12 ${r.atual} kg">
       <div class="cat">${r.n}</div>
-      <div class="track"><div class="fill ini" style="width:${wi}%"></div><div class="fill gan" style="width:${wg}%"></div></div>
-      <div class="num">${r.ini} → <b>${r.atual}</b> kg${tag}</div></div>`;
+      <div class="duo">
+        <div class="track mini"><div class="fill" style="width:${wi}%;background:var(--red)"></div></div>
+        <div class="track mini"><div class="fill" style="width:${wa}%;background:var(--blue)"></div></div>
+      </div>
+      <div class="num"><span style="color:var(--red)">${r.ini}</span> / <b style="color:var(--blue)">${r.atual}</b> kg${tag}</div></div>`;
   }).join('');
 
   // Ganho por animal
@@ -215,7 +220,7 @@
     const sit = r.ganho>0 ? '🟢' : (r.ganho<0 ? '🔴' : '🟡');
     const gc = r.ganho>0?'pos':'zero', vc = r.vr>0?'pos':'zero';
     return `<tr>
-      <td>${r.n}</td><td class="pini">${r.ini} kg</td><td>${r.atual} kg</td>
+      <td>${r.n}</td><td class="pini">${r.ini} kg</td><td class="patual">${r.atual} kg</td>
       <td class="${gc}">${r.ganho>0?'+':''}${r.ganho} kg</td>
       <td>${arr2(r.aa)}</td>
       <td class="${vc}">${r.vr>0?'+':''}${arr2(r.vr)}</td>
