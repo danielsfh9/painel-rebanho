@@ -4,82 +4,78 @@
     --navy:#0F3D5C; --teal:#2A9D8F;
     --amber:#E8A33D; --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B;
     --bg:#EAEEEC; --surface:#ffffff; --surface-2:#f5f8f7;
-    --ink:#1b2b33; --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1;
+    --ink:#1b2b33; --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#b9c6cc;
     --shadow:0 8px 24px -14px rgba(15,61,92,.4);
     --serif:Georgia,"Times New Roman",serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme:dark){
     :root{ --bg:#0d1518; --surface:#15232a; --surface-2:#1a2b33; --ink:#e8eef0;
-      --muted:#9db0b8; --border:#2a3c44; --track:#22333c;
+      --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#415965;
       --teal:#38c0ae; --amber:#f0b457; --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d;
       --shadow:0 10px 30px -14px rgba(0,0,0,.6); }
   }
   :root[data-theme="light"]{ --bg:#EAEEEC; --surface:#fff; --surface-2:#f5f8f7; --ink:#1b2b33;
-    --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --teal:#2A9D8F; --amber:#E8A33D;
-    --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B; }
+    --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#b9c6cc; --teal:#2A9D8F;
+    --amber:#E8A33D; --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B; }
   :root[data-theme="dark"]{ --bg:#0d1518; --surface:#15232a; --surface-2:#1a2b33; --ink:#e8eef0;
-    --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --teal:#38c0ae; --amber:#f0b457;
-    --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d; }
+    --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#415965; --teal:#38c0ae;
+    --amber:#f0b457; --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d; }
 
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
     line-height:1.5; -webkit-font-smoothing:antialiased; }
-  .wrap{ max-width:720px; margin:0 auto; padding:18px 16px 60px; }
+  .wrap{ max-width:760px; margin:0 auto; padding:18px 16px 60px; }
 
   header{ background:linear-gradient(135deg,var(--navy),#17567c); color:#fff;
     border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow); }
   header .eyebrow{ font-size:11px; letter-spacing:.18em; text-transform:uppercase;
     color:#bfe0da; font-weight:700; }
-  header h1{ font-family:var(--serif); margin:.15em 0 .1em; font-size:clamp(26px,7vw,36px);
-    line-height:1.05; }
+  header h1{ font-family:var(--serif); margin:.15em 0 .1em; font-size:clamp(26px,7vw,36px); line-height:1.05; }
   header p{ margin:0; color:#d6e6ea; font-size:13.5px; }
 
-  .kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
-  @media (max-width:420px){ .kpis{ grid-template-columns:repeat(2,1fr); } }
-  .kpi{ background:var(--surface); border:1px solid var(--border); border-radius:12px;
-    padding:12px; box-shadow:var(--shadow); }
-  .kpi .lbl{ font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
-    font-weight:700; }
-  .kpi .val{ font-size:clamp(17px,4.6vw,22px); font-weight:800; margin-top:3px;
-    font-variant-numeric:tabular-nums; }
+  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+  @media (max-width:560px){ .kpis{ grid-template-columns:repeat(2,1fr); } }
+  .kpi{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:var(--shadow); }
+  .kpi .lbl{ font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+  .kpi .val{ font-size:clamp(16px,4.4vw,21px); font-weight:800; margin-top:3px; font-variant-numeric:tabular-nums; }
   .kpi .val small{ font-size:.6em; font-weight:700; color:var(--muted); }
+  .kpi.good .val{ color:var(--green); }
 
   section.card{ background:var(--surface); border:1px solid var(--border); border-radius:16px;
     padding:18px 16px; margin-top:16px; box-shadow:var(--shadow); }
   section.card h2{ font-family:var(--serif); font-size:19px; margin:0 0 2px; }
   section.card .sub{ font-size:12.5px; color:var(--muted); margin:0 0 14px; }
 
-  /* barras horizontais */
   .bars{ display:flex; flex-direction:column; gap:7px; }
-  .bar-row{ display:grid; grid-template-columns:34px 1fr auto; align-items:center; gap:10px; }
-  .bar-row .cat{ font-size:12.5px; color:var(--muted); font-weight:700; text-align:right;
-    font-variant-numeric:tabular-nums; }
-  .track{ background:var(--track); border-radius:6px; height:20px; overflow:hidden; position:relative; }
-  .fill{ height:100%; border-radius:6px; min-width:3px; transition:width .5s ease; }
-  .bar-row .num{ font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums;
-    min-width:52px; text-align:right; }
-  .abate-tag{ font-size:9.5px; font-weight:800; color:var(--red); letter-spacing:.04em; }
+  .bar-row{ display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:10px; }
+  .bar-row .cat{ font-size:12.5px; color:var(--muted); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .track{ background:var(--track); border-radius:6px; height:20px; overflow:hidden; display:flex; }
+  .fill{ height:100%; min-width:2px; }
+  .fill.ini{ background:var(--inicial); }
+  .fill.gan{ background:var(--teal); }
+  .fill.solo{ background:var(--teal); border-radius:6px; }
+  .bar-row .num{ font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; min-width:92px; text-align:right; }
+  .bar-row .num b{ color:var(--teal); }
+  .abate-tag{ font-size:9px; font-weight:800; color:var(--red); letter-spacing:.03em; }
 
   .fin{ display:flex; flex-direction:column; gap:12px; }
-  .fin-row .cat{ display:flex; justify-content:space-between; font-size:13.5px; font-weight:700;
-    margin-bottom:4px; }
+  .fin-row .cat{ display:flex; justify-content:space-between; font-size:13.5px; font-weight:700; margin-bottom:4px; }
   .fin-row .cat .v{ font-variant-numeric:tabular-nums; }
   .fin-track{ background:var(--track); border-radius:7px; height:26px; overflow:hidden; }
   .fin-fill{ height:100%; border-radius:7px; min-width:4px; }
 
-  .legend{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; font-size:12px; color:var(--muted); }
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:12px; color:var(--muted); }
   .legend span{ display:inline-flex; align-items:center; gap:6px; }
   .dot{ width:11px; height:11px; border-radius:3px; display:inline-block; }
 
-  /* tabela */
   .tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -4px; }
-  table{ border-collapse:collapse; width:100%; font-size:12.5px; font-variant-numeric:tabular-nums; }
-  th,td{ padding:8px 9px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
+  table{ border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums; }
+  th,td{ padding:8px 8px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
   th:first-child,td:first-child{ text-align:left; }
-  thead th{ background:var(--navy); color:#fff; font-size:11px; position:sticky; top:0; }
+  thead th{ background:var(--navy); color:#fff; font-size:10.5px; }
   tbody tr:nth-child(even) td{ background:var(--surface-2); }
-  .sit{ font-size:15px; }
+  .sit{ font-size:15px; text-align:center; }
   .pos{ color:var(--green); font-weight:800; }
   .zero{ color:var(--muted); font-weight:700; }
 
@@ -91,19 +87,29 @@
   <header>
     <div class="eyebrow">🐂 Fazenda · Controle de rebanho</div>
     <h1>Painel do Rebanho</h1>
-    <p id="hdrsub">Pesagem de 03/12/2026 · 16 animais</p>
+    <p>Entrada 20/10/2026 · última pesagem 03/12/2026 · 16 animais</p>
     <div class="kpis" id="kpis"></div>
   </header>
 
   <section class="card">
+    <h2>Peso inicial × Peso atual</h2>
+    <p class="sub">Cada barra começa no peso de entrada (cinza) e cresce com o ganho (verde). O total é o peso de hoje.</p>
+    <div class="bars" id="chartComp"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--inicial)"></i>Peso inicial (20/10)</span>
+      <span><i class="dot" style="background:var(--teal)"></i>Ganho até 03/12</span>
+    </div>
+  </section>
+
+  <section class="card">
     <h2>Ganho de peso por animal</h2>
-    <p class="sub">Desde a entrada (20/10) até a última pesagem (03/12), em kg.</p>
+    <p class="sub">Quanto cada animal engordou desde a entrada, em kg.</p>
     <div class="bars" id="chartGanho"></div>
   </section>
 
   <section class="card">
     <h2>Custo × Valor × Resultado</h2>
-    <p class="sub">Visão financeira do rebanho hoje (ração + arroba a R$ 390).</p>
+    <p class="sub">Visão financeira do rebanho (ração de 53 dias + arroba a R$ 390).</p>
     <div class="fin" id="chartFin"></div>
     <div class="legend">
       <span><i class="dot" style="background:var(--amber)"></i>Custo</span>
@@ -114,11 +120,12 @@
 
   <section class="card">
     <h2>Por animal</h2>
-    <p class="sub">🟢 ganhou · 🟡 ainda não repesado em 03/12.</p>
+    <p class="sub">🟢 ganhou · 🟡 ainda não repesado em 03/12. @ = arroba líquida.</p>
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th>Nº</th><th>Peso</th><th>Ganho</th><th>@</th><th>Valor</th><th>Resultado</th><th>Situação</th>
+          <th>Nº</th><th>P. inicial</th><th>P. atual</th><th>Ganho</th>
+          <th>@ atual</th><th>Var @</th><th>Custo</th><th>Valor</th><th>Resultado</th><th>Sit.</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
@@ -126,84 +133,91 @@
   </section>
 
   <footer>
-    <p>Esta é uma <b>foto</b> do rebanho (dados de 11/12/2026). Para <b>editar ou atualizar</b>,
-    use a planilha no Google Sheets. Ração contada da entrada até hoje (52 dias).</p>
+    <p>Esta é uma <b>foto</b> do rebanho (dados de 12/12/2026). Para <b>editar ou atualizar</b>,
+    use a planilha no Google Sheets. Ração contada da entrada até hoje (53 dias).</p>
   </footer>
 </div>
 
 <script>
   const rows = [
-    {n:"01",atual:493,ganho:56,arroba:14.67,valor:5721.73,result:5416.23,abate:false,rep:true},
-    {n:"02",atual:346,ganho:76,arroba:10.10,valor:3938.13,result:3632.63,abate:false,rep:true},
-    {n:"03",atual:592,ganho:151,arroba:17.75,valor:6922.93,result:6617.43,abate:true,rep:true},
-    {n:"04",atual:429,ganho:66,arroba:12.68,valor:4945.20,result:4639.70,abate:false,rep:true},
-    {n:"05",atual:389,ganho:0,arroba:11.44,valor:4459.87,result:4154.37,abate:false,rep:false},
-    {n:"06",atual:502,ganho:123,arroba:14.95,valor:5830.93,result:5525.43,abate:false,rep:true},
-    {n:"07",atual:540,ganho:64,arroba:16.13,valor:6292.00,result:5986.50,abate:true,rep:true},
-    {n:"08",atual:493,ganho:114,arroba:14.67,valor:5721.73,result:5416.23,abate:true,rep:true},
-    {n:"09",atual:449,ganho:72,arroba:13.30,valor:5187.87,result:4882.37,abate:false,rep:true},
-    {n:"10",atual:582,ganho:93,arroba:17.44,valor:6801.60,result:6496.10,abate:false,rep:true},
-    {n:"11",atual:543,ganho:144,arroba:16.23,valor:6328.40,result:6022.90,abate:true,rep:true},
-    {n:"12",atual:464,ganho:94,arroba:13.77,valor:5369.87,result:5064.37,abate:true,rep:true},
-    {n:"13",atual:394,ganho:0,arroba:11.59,valor:4520.53,result:4215.03,abate:false,rep:false},
-    {n:"14",atual:489,ganho:97,arroba:14.55,valor:5673.20,result:5367.70,abate:false,rep:true},
-    {n:"15",atual:415,ganho:101,arroba:12.24,valor:4775.33,result:4469.83,abate:false,rep:true},
-    {n:"16",atual:536,ganho:92,arroba:16.01,valor:6243.47,result:5937.97,abate:true,rep:true}
+    {n:"01",ini:437,atual:493,ganho:56,ai:12.93,aa:14.67,vr:1.74,custo:311.38,valor:5721.73,result:5410.36,abate:false,rep:true},
+    {n:"02",ini:270,atual:346,ganho:76,ai:7.73,aa:10.10,vr:2.36,custo:311.38,valor:3938.13,result:3626.76,abate:false,rep:true},
+    {n:"03",ini:441,atual:592,ganho:151,ai:13.05,aa:17.75,vr:4.70,custo:311.38,valor:6922.93,result:6611.56,abate:true,rep:true},
+    {n:"04",ini:363,atual:429,ganho:66,ai:10.63,aa:12.68,vr:2.05,custo:311.38,valor:4945.20,result:4633.82,abate:false,rep:true},
+    {n:"05",ini:389,atual:389,ganho:0,ai:11.44,aa:11.44,vr:0.00,custo:311.38,valor:4459.87,result:4148.49,abate:false,rep:false},
+    {n:"06",ini:379,atual:502,ganho:123,ai:11.12,aa:14.95,vr:3.83,custo:311.38,valor:5830.93,result:5519.56,abate:false,rep:true},
+    {n:"07",ini:476,atual:540,ganho:64,ai:14.14,aa:16.13,vr:1.99,custo:311.38,valor:6292.00,result:5980.62,abate:true,rep:true},
+    {n:"08",ini:379,atual:493,ganho:114,ai:11.12,aa:14.67,vr:3.55,custo:311.38,valor:5721.73,result:5410.36,abate:true,rep:true},
+    {n:"09",ini:377,atual:449,ganho:72,ai:11.06,aa:13.30,vr:2.24,custo:311.38,valor:5187.87,result:4876.49,abate:false,rep:true},
+    {n:"10",ini:489,atual:582,ganho:93,ai:14.55,aa:17.44,vr:2.89,custo:311.38,valor:6801.60,result:6490.23,abate:false,rep:true},
+    {n:"11",ini:399,atual:543,ganho:144,ai:11.75,aa:16.23,vr:4.48,custo:311.38,valor:6328.40,result:6017.02,abate:true,rep:true},
+    {n:"12",ini:370,atual:464,ganho:94,ai:10.84,aa:13.77,vr:2.92,custo:311.38,valor:5369.87,result:5058.49,abate:true,rep:true},
+    {n:"13",ini:394,atual:394,ganho:0,ai:11.59,aa:11.59,vr:0.00,custo:311.38,valor:4520.53,result:4209.16,abate:false,rep:false},
+    {n:"14",ini:392,atual:489,ganho:97,ai:11.53,aa:14.55,vr:3.02,custo:311.38,valor:5673.20,result:5361.82,abate:false,rep:true},
+    {n:"15",ini:314,atual:415,ganho:101,ai:9.10,aa:12.24,vr:3.14,custo:311.38,valor:4775.33,result:4463.96,abate:false,rep:true},
+    {n:"16",ini:444,atual:536,ganho:92,ai:13.15,aa:16.01,vr:2.86,custo:311.38,valor:6243.47,result:5932.09,abate:true,rep:true}
   ];
-  const tot = {peso:7656, arroba:227.52, custo:4888.0, valor:88732.8, result:83844.8, n:16};
+  const tot = {pini:6313, peso:7656, arroba:227.52, varA:41.78, custo:4982.0, valor:88732.8, result:83750.8, n:16};
+  const ganhoPeso = tot.peso - tot.pini;
 
   const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   const brl0 = v => "R$ " + Math.round(v).toLocaleString('pt-BR');
   const num = v => v.toLocaleString('pt-BR');
+  const arr2 = v => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 
-  // KPIs
   const kpis = [
-    ["Animais", tot.n, ""],
-    ["Peso total", num(tot.peso), "kg"],
-    ["Arrobas", tot.arroba.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}), "@"],
-    ["Custo ração", brl0(tot.custo), ""],
-    ["Valor total", brl0(tot.valor), ""],
-    ["Resultado", brl0(tot.result), ""]
+    ["Animais", tot.n, "", false],
+    ["Peso atual", num(tot.peso), "kg", false],
+    ["Ganho total", "+"+num(ganhoPeso), "kg", true],
+    ["@ ganho", "+"+tot.varA.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}), "@", true],
+    ["Arrobas hoje", arr2(tot.arroba), "@", false],
+    ["Custo ração", brl0(tot.custo), "", false],
+    ["Valor total", brl0(tot.valor), "", false],
+    ["Resultado", brl0(tot.result), "", true]
   ];
-  document.getElementById('kpis').innerHTML = kpis.map(([l,v,u])=>
-    `<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}${u?` <small>${u}</small>`:''}</div></div>`
+  document.getElementById('kpis').innerHTML = kpis.map(([l,v,u,g])=>
+    `<div class="kpi${g?' good':''}"><div class="lbl">${l}</div><div class="val">${v}${u?` <small>${u}</small>`:''}</div></div>`
   ).join('');
 
-  // Chart ganho (barras horizontais, cor única teal)
+  // Comparativo peso inicial x atual (barra empilhada: inicial + ganho = atual)
+  const maxP = Math.max(...rows.map(r=>r.atual));
+  document.getElementById('chartComp').innerHTML = rows.map(r=>{
+    const wi = r.ini/maxP*100, wg = r.ganho/maxP*100;
+    const tag = r.abate ? ` <span class="abate-tag">ABATE</span>` : '';
+    return `<div class="bar-row" title="Animal ${r.n}: ${r.ini} → ${r.atual} kg">
+      <div class="cat">${r.n}</div>
+      <div class="track"><div class="fill ini" style="width:${wi}%"></div><div class="fill gan" style="width:${wg}%"></div></div>
+      <div class="num">${r.ini} → <b>${r.atual}</b> kg${tag}</div></div>`;
+  }).join('');
+
+  // Ganho por animal
   const maxG = Math.max(...rows.map(r=>r.ganho));
   document.getElementById('chartGanho').innerHTML = rows.map(r=>{
     const w = maxG ? (r.ganho/maxG*100) : 0;
-    const tag = r.abate ? ` <span class="abate-tag">ABATE</span>` : (r.rep?'':' <span class="abate-tag" style="color:var(--muted)">s/ repeso</span>');
+    const extra = r.abate ? ` <span class="abate-tag">ABATE</span>` : (r.rep?'':' <span class="abate-tag" style="color:var(--muted)">s/ repeso</span>');
     return `<div class="bar-row" title="Animal ${r.n}: +${r.ganho} kg">
       <div class="cat">${r.n}</div>
-      <div class="track"><div class="fill" style="width:${w}%;background:var(--teal)"></div></div>
-      <div class="num">+${r.ganho} kg${tag}</div></div>`;
+      <div class="track"><div class="fill solo" style="width:${w}%"></div></div>
+      <div class="num">+${r.ganho} kg${extra}</div></div>`;
   }).join('');
 
-  // Chart financeiro (3 barras: custo, valor, resultado — totais do rebanho)
-  const fin = [
-    ["Custo (ração)", tot.custo, "var(--amber)"],
-    ["Valor (@ × preço)", tot.valor, "var(--blue)"],
-    ["Resultado (lucro)", tot.result, "var(--green)"]
-  ];
+  // Financeiro (totais)
+  const fin = [["Custo (ração)",tot.custo,"var(--amber)"],["Valor (@ × preço)",tot.valor,"var(--blue)"],["Resultado (lucro)",tot.result,"var(--green)"]];
   const maxF = Math.max(...fin.map(f=>f[1]));
   document.getElementById('chartFin').innerHTML = fin.map(([l,v,c])=>
-    `<div class="fin-row">
-      <div class="cat"><span>${l}</span><span class="v">${brl(v)}</span></div>
-      <div class="fin-track"><div class="fin-fill" style="width:${v/maxF*100}%;background:${c}"></div></div>
-    </div>`).join('');
+    `<div class="fin-row"><div class="cat"><span>${l}</span><span class="v">${brl(v)}</span></div>
+     <div class="fin-track"><div class="fin-fill" style="width:${v/maxF*100}%;background:${c}"></div></div></div>`).join('');
 
   // Tabela
   document.getElementById('tbody').innerHTML = rows.map(r=>{
     const sit = r.ganho>0 ? '🟢' : (r.ganho<0 ? '🔴' : '🟡');
-    const gcls = r.ganho>0?'pos':'zero';
+    const gc = r.ganho>0?'pos':'zero', vc = r.vr>0?'pos':'zero';
     return `<tr>
-      <td>${r.n}</td>
-      <td>${r.atual} kg</td>
-      <td class="${gcls}">${r.ganho>0?'+':''}${r.ganho} kg</td>
-      <td>${r.arroba.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
-      <td>${brl(r.valor)}</td>
-      <td>${brl(r.result)}</td>
+      <td>${r.n}</td><td>${r.ini} kg</td><td>${r.atual} kg</td>
+      <td class="${gc}">${r.ganho>0?'+':''}${r.ganho} kg</td>
+      <td>${arr2(r.aa)}</td>
+      <td class="${vc}">${r.vr>0?'+':''}${arr2(r.vr)}</td>
+      <td>${brl(r.custo)}</td><td>${brl(r.valor)}</td><td>${brl(r.result)}</td>
       <td class="sit">${sit}</td></tr>`;
   }).join('');
 </script>
