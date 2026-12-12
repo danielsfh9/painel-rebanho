@@ -4,22 +4,22 @@
     --navy:#0F3D5C; --teal:#2A9D8F;
     --amber:#E8A33D; --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B;
     --bg:#EAEEEC; --surface:#ffffff; --surface-2:#f5f8f7;
-    --ink:#1b2b33; --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#b9c6cc;
+    --ink:#1b2b33; --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#C8902A; --gold-bg:#FBEFC9; --blue-bg:#E4ECF8;
     --shadow:0 8px 24px -14px rgba(15,61,92,.4);
     --serif:Georgia,"Times New Roman",serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme:dark){
     :root{ --bg:#0d1518; --surface:#15232a; --surface-2:#1a2b33; --ink:#e8eef0;
-      --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#415965;
+      --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#d9a441; --gold-bg:rgba(217,164,65,.20); --blue-bg:rgba(111,159,216,.18);
       --teal:#38c0ae; --amber:#f0b457; --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d;
       --shadow:0 10px 30px -14px rgba(0,0,0,.6); }
   }
   :root[data-theme="light"]{ --bg:#EAEEEC; --surface:#fff; --surface-2:#f5f8f7; --ink:#1b2b33;
-    --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#b9c6cc; --teal:#2A9D8F;
+    --muted:#5b6d77; --border:#d6e0de; --track:#eef2f1; --inicial:#C8902A; --gold-bg:#FBEFC9; --blue-bg:#E4ECF8; --teal:#2A9D8F;
     --amber:#E8A33D; --blue:#3B6FB0; --green:#3E9B6E; --red:#C0392B; }
   :root[data-theme="dark"]{ --bg:#0d1518; --surface:#15232a; --surface-2:#1a2b33; --ink:#e8eef0;
-    --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#415965; --teal:#38c0ae;
+    --muted:#9db0b8; --border:#2a3c44; --track:#22333c; --inicial:#d9a441; --gold-bg:rgba(217,164,65,.20); --blue-bg:rgba(111,159,216,.18); --teal:#38c0ae;
     --amber:#f0b457; --blue:#6f9fd8; --green:#5cc08a; --red:#f0988d; }
 
   *{ box-sizing:border-box; }
@@ -78,6 +78,8 @@
   .sit{ font-size:15px; text-align:center; }
   .pos{ color:var(--green); font-weight:800; }
   .zero{ color:var(--muted); font-weight:700; }
+  td.pini{ background:var(--gold-bg)!important; font-weight:700; }
+  td.custo{ color:var(--blue); background:var(--blue-bg)!important; font-weight:700; }
 
   footer{ margin-top:18px; font-size:11.5px; color:var(--muted); text-align:center; line-height:1.6; }
   footer b{ color:var(--ink); }
@@ -112,8 +114,8 @@
     <p class="sub">Visão financeira do rebanho (ração de 53 dias + arroba a R$ 390).</p>
     <div class="fin" id="chartFin"></div>
     <div class="legend">
-      <span><i class="dot" style="background:var(--amber)"></i>Custo</span>
-      <span><i class="dot" style="background:var(--blue)"></i>Valor</span>
+      <span><i class="dot" style="background:var(--blue)"></i>Custo</span>
+      <span><i class="dot" style="background:var(--amber)"></i>Valor</span>
       <span><i class="dot" style="background:var(--green)"></i>Resultado (lucro)</span>
     </div>
   </section>
@@ -202,7 +204,7 @@
   }).join('');
 
   // Financeiro (totais)
-  const fin = [["Custo (ração)",tot.custo,"var(--amber)"],["Valor (@ × preço)",tot.valor,"var(--blue)"],["Resultado (lucro)",tot.result,"var(--green)"]];
+  const fin = [["Custo (ração)",tot.custo,"var(--blue)"],["Valor (@ × preço)",tot.valor,"var(--amber)"],["Resultado (lucro)",tot.result,"var(--green)"]];
   const maxF = Math.max(...fin.map(f=>f[1]));
   document.getElementById('chartFin').innerHTML = fin.map(([l,v,c])=>
     `<div class="fin-row"><div class="cat"><span>${l}</span><span class="v">${brl(v)}</span></div>
@@ -213,11 +215,11 @@
     const sit = r.ganho>0 ? '🟢' : (r.ganho<0 ? '🔴' : '🟡');
     const gc = r.ganho>0?'pos':'zero', vc = r.vr>0?'pos':'zero';
     return `<tr>
-      <td>${r.n}</td><td>${r.ini} kg</td><td>${r.atual} kg</td>
+      <td>${r.n}</td><td class="pini">${r.ini} kg</td><td>${r.atual} kg</td>
       <td class="${gc}">${r.ganho>0?'+':''}${r.ganho} kg</td>
       <td>${arr2(r.aa)}</td>
       <td class="${vc}">${r.vr>0?'+':''}${arr2(r.vr)}</td>
-      <td>${brl(r.custo)}</td><td>${brl(r.valor)}</td><td>${brl(r.result)}</td>
+      <td class="custo">${brl(r.custo)}</td><td>${brl(r.valor)}</td><td>${brl(r.result)}</td>
       <td class="sit">${sit}</td></tr>`;
   }).join('');
 </script>
